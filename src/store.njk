@@ -25,9 +25,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-5DGT9H6L');</script>
 <!-- End Google Tag Manager -->
 
-<meta name="description" content="{{ store.name_full_en }} — Michelin Bib Gourmand chef-supervised halal wagyu courses in {{ store.city }}, {{ store.pref }}.">
+<meta name="description" content="{{ store.name_full_en }} — Halal wagyu courses in {{ store.city }}, {{ store.pref }}.">
 <meta property="og:title" content="{{ store.name_short }} · {{ store.city }}">
-<meta property="og:description" content="Michelin-supervised halal wagyu courses in {{ store.city }}, {{ store.pref }}.">
+<meta property="og:description" content="Halal wagyu courses in {{ store.city }}, {{ store.pref }}.">
 <meta property="og:type" content="restaurant">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -856,12 +856,15 @@ footer p { font-size: 12px; opacity: 0.7; line-height: 1.7; }
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+<template data-hidden="michelin">
 <!-- OPENING -->
 <div class="opening" id="opening">
   <div class="open-michelin">MICHELIN</div>
   <div class="open-name">{{ store.name_short }}</div>
   <div class="open-bar"></div>
 </div>
+</template>
+<style data-hidden-alt="michelin">.page{opacity:1!important;animation:none!important}</style>
 
 <div class="page">
 
@@ -880,8 +883,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-veil"></div>
     <div class="hero-content">
       <div class="hero-rule"></div>
-      <h1 class="hero-michelin">MICHELIN</h1>
-      <div class="hero-supervised">Supervised</div>
+      <template data-hidden="michelin"><h1 class="hero-michelin">MICHELIN</h1>
+      <div class="hero-supervised">Supervised</div></template>
       <div class="hero-title">{{ store.name_short }}</div>
       <a href="{{ resHref }}"{% if resExt %} target="_blank" rel="noopener"{% endif %} class="hero-cta" data-ga-event="{{ resEvent }}" data-ga-location="hero">
         Reserve a seat
@@ -898,11 +901,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="red-rule reveal"></div>
       <p class="section-lead reveal">Every bowl is built on three uncompromising commitments — to craft, to faith, and to the finest ingredients Japan has to offer.</p>
       <div class="pillars-grid">
+        <template data-hidden="michelin">
         <div class="pillar reveal">
           <div class="pillar-num">壱</div>
           <h3 class="pillar-title">Michelin Supervised</h3>
           <p class="pillar-text">Every recipe, from broth to finishing oil, overseen by a Michelin Bib Gourmand chef.</p>
         </div>
+        </template>
         <div class="pillar reveal">
           <div class="pillar-num">弐</div>
           <h3 class="pillar-title">Halal Muslim Friendly</h3>
@@ -982,7 +987,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow reveal">The Menu</p>
       <h2 class="section-title reveal">Two courses,<br>one fire</h2>
       <div class="red-rule reveal"></div>
-      <p class="menu-lead reveal">We serve tasting courses only. A complete experience of wagyu and Michelin-supervised cooking, plated and finished in front of you. Choose the course that best suits your evening.</p>
+      <p class="menu-lead reveal">We serve tasting courses only. A complete experience of wagyu<template data-hidden="michelin"> and Michelin-supervised</template> cooking, plated and finished in front of you. Choose the course that best suits your evening.</p>
 
       <div class="menu-grid">
         {% for course in store.courses %}
@@ -1082,7 +1087,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- FOOTER -->
   <footer>
     <div class="footer-name">{{ store.name_full_en }}</div>
+    <template data-hidden="michelin">
     <p>Recipes supervised by a Michelin Bib Gourmand chef. Not affiliated with Michelin.</p>
+    </template>
     <p>© {{ store.name_full_en }}. All rights reserved.</p>
   </footer>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>King Wagyu Ramen Michelin Chef Supervised Halal Dotonbori Restaurant 米其林厨师监督和牛拉面</title>
+<title>King Wagyu Ramen Halal Dotonbori Restaurant 和牛拉面</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
@@ -451,6 +451,7 @@
 </head>
 <body>
 
+<template data-hidden="michelin">
 <!-- OPENING -->
 <div class="opening" id="opening">
   <svg class="open-flower" viewBox="0 0 32 32" fill="none">
@@ -466,6 +467,8 @@
   <div class="open-name">King Wagyu Ramen</div>
   <div class="open-bar"></div>
 </div>
+</template>
+<style data-hidden-alt="michelin">.page{opacity:1!important;animation:none!important}</style>
 
 <div class="page">
 
@@ -477,7 +480,7 @@
         <ellipse cx="16" cy="6.5" rx="2.6" ry="5" fill="#fff"/><ellipse cx="16" cy="25.5" rx="2.6" ry="5" fill="#fff"/>
         <ellipse cx="6.5" cy="16" rx="5" ry="2.6" fill="#fff"/><ellipse cx="25.5" cy="16" rx="5" ry="2.6" fill="#fff"/>
       </svg>
-      <span class="header-text">King Wagyu Ramen Michelin Chef Supervised Halal Dotonbori Restaurant 米其林厨师监督和牛拉面</span>
+      <span class="header-text">King Wagyu Ramen<template data-hidden="michelin"> Michelin Chef Supervised</template> Halal Dotonbori Restaurant <template data-hidden="michelin">米其林厨师监督</template>和牛拉面</span>
     </div>
     <a href="#reserve" class="header-reserve">Reserve</a>
   </header>
@@ -493,8 +496,8 @@
         <ellipse cx="6.5" cy="16" rx="5" ry="2.6" fill="#fff"/><ellipse cx="25.5" cy="16" rx="5" ry="2.6" fill="#fff"/>
       </svg>
       <div class="hero-rule"></div>
-      <h1 class="hero-michelin">MICHELIN</h1>
-      <div class="hero-supervised">Supervised</div>
+      <template data-hidden="michelin"><h1 class="hero-michelin">MICHELIN</h1>
+      <div class="hero-supervised">Supervised</div></template>
       <div class="hero-title">King Wagyu Ramen</div>
       <a href="#reserve" class="hero-cta">
         Reserve a seat
@@ -511,11 +514,13 @@
       <div class="red-rule reveal"></div>
       <p class="section-lead reveal">Every bowl is built on three uncompromising commitments — to craft, to faith, and to the finest ingredients Japan has to offer.</p>
       <div class="pillars">
+        <template data-hidden="michelin">
         <div class="pillar reveal">
           <div class="pillar-num">01</div>
           <h3 class="pillar-title">Michelin Supervised</h3>
           <p class="pillar-text">Every recipe, from broth to finishing oil, overseen by a Michelin Bib Gourmand chef.</p>
         </div>
+        </template>
         <div class="pillar reveal">
           <div class="pillar-num">02</div>
           <h3 class="pillar-title">Halal Muslim Friendly</h3>
@@ -577,7 +582,9 @@
     <div class="container">
       <div class="quote-stars reveal">★ ★ ★ ★ ★</div>
       <blockquote class="quote-body reveal">"Built on technique, restraint, and the quiet confidence of fine cooking."</blockquote>
+      <template data-hidden="michelin">
       <p class="quote-attr reveal">Supervised by a Michelin Bib Gourmand chef</p>
+      </template>
     </div>
   </section>
 
@@ -601,9 +608,11 @@
       <ellipse cx="16" cy="6.5" rx="2.6" ry="5" fill="#fff"/><ellipse cx="16" cy="25.5" rx="2.6" ry="5" fill="#fff"/>
       <ellipse cx="6.5" cy="16" rx="5" ry="2.6" fill="#fff"/><ellipse cx="25.5" cy="16" rx="5" ry="2.6" fill="#fff"/>
     </svg>
-    <div class="footer-name">King Wagyu Ramen Michelin Chef Supervised Halal Dotonbori Restaurant 米其林厨师监督和牛拉面</div>
+    <div class="footer-name">King Wagyu Ramen<template data-hidden="michelin"> Michelin Chef Supervised</template> Halal Dotonbori Restaurant <template data-hidden="michelin">米其林厨师监督</template>和牛拉面</div>
+    <template data-hidden="michelin">
     <p>Recipes supervised by a Michelin Bib Gourmand chef. Not affiliated with Michelin.</p>
-    <p>© King Wagyu Ramen Michelin Chef Supervised Halal Dotonbori Restaurant 米其林厨师监督和牛拉面. All rights reserved.</p>
+    </template>
+    <p>© King Wagyu Ramen<template data-hidden="michelin"> Michelin Chef Supervised</template> Halal Dotonbori Restaurant <template data-hidden="michelin">米其林厨师监督</template>和牛拉面. All rights reserved.</p>
   </footer>
 
 </div>
@@ -628,7 +637,7 @@
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   // tap to skip opening
-  document.getElementById('opening').addEventListener('click', function(){
+  (document.getElementById('opening')||{addEventListener:function(){}}).addEventListener('click', function(){
     this.style.animation = 'none'; this.style.opacity = '0'; this.style.visibility = 'hidden';
     document.querySelector('.page').style.animation = 'none';
     document.querySelector('.page').style.opacity = '1';
